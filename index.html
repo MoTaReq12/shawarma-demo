@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>QR Menu</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+    <!-- شاشة البداية -->
+
+    <div class="intro-screen" id="introScreen">
+
+        <div class="intro-logo">
+            <img id="introLogo"
+                 src=""
+                 alt="">
+        </div>
+
+        <h1 id="introTitle">
+            جاري التحميل...
+        </h1>
+
+        <p>
+            Loading Menu
+        </p>
+
+        <div class="intro-loader">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    </div>
+
+    <div class="app-container">
+
+        <!-- Top -->
+
+        <div class="topbar">
+
+            <button class="icon-btn" id="backBtn">
+                ←
+            </button>
+
+            <h2 id="menuTitle">
+                Menu
+            </h2>
+
+            <div class="topbar-actions">
+
+                <button class="icon-btn"
+                        id="themeToggle">
+                    🌙
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Table -->
+
+        <div class="table-bar">
+
+            <label>
+
+                رقم الترابيزة
+
+            </label>
+
+            <input
+                id="tableNumber"
+                placeholder="مثال 5"
+                inputmode="numeric">
+
+        </div>
+
+        <!-- Restaurant Card -->
+
+        <div class="cafe-card">
+
+            <span class="badge-online">
+
+                مفتوح الآن
+
+            </span>
+
+            <!-- Cover -->
+
+            <div class="cover-image">
+
+                <img
+                    id="coverImage"
+                    src=""
+                    alt="">
+
+            </div>
+
+            <!-- Logo -->
+
+            <div class="restaurant-logo">
+
+                <img
+                    id="restaurantLogo"
+                    src=""
+                    alt="">
+
+            </div>
+
+            <!-- Text -->
+
+            <div class="cafe-info">
+
+                <h1 id="restaurantName">
+                    جاري التحميل...
+                </h1>
+
+                <p
+                    class="cafe-tagline"
+                    id="restaurantTagline">
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Stats -->
+
+        <div class="stats-row">
+
+            <div class="stat-chip">
+
+                ⭐
+                <span id="rating">
+                    4.9
+                </span>
+
+            </div>
+
+            <div class="stat-chip">
+
+                🍔
+                Fresh Food
+
+            </div>
+
+            <div class="stat-chip">
+
+                🚀
+                Fast Delivery
+
+            </div>
+
+        </div>
+
+        <!-- Categories -->
+
+        <div class="section-header">
+
+            <h3>
+
+                الأقسام
+
+            </h3>
+
+        </div>
+
+        <div
+            class="category-tabs"
+            id="categoryTabs">
+
+        </div>
+
+        <!-- Menu -->
+
+        <section
+            id="menu-list"
+            class="menu-list">
+
+        </section>
+
+    </div>
+
+    <!-- Floating Cart -->
+
+    <div
+        class="cart-bar"
+        id="cartBar">
+
+        <div class="cart-bar-info">
+
+            <span id="cartCount">
+
+                0
+
+            </span>
+
+            صنف
+
+        </div>
+
+        <div
+            class="cart-bar-total"
+            id="cartTotal">
+
+            0 ج.م
+
+        </div>
+
+        <button
+            class="cart-bar-btn"
+            id="openCartBtn">
+
+            عرض الطلب
+
+        </button>
+
+    </div>
+
+    <!-- Modal -->
+
+    <div
+        class="modal-overlay"
+        id="modalOverlay">
+
+        <div class="modal-box">
+
+            <div class="modal-handle"></div>
+
+            <div
+                class="modal-step"
+                id="cartStep">
+
+                <h3>
+
+                    طلبك
+
+                </h3>
+
+                <p
+                    id="cartTableSummary"
+                    class="modal-sub">
+
+                </p>
+
+                <div
+                    id="cartItemsList"
+                    class="cart-items-list">
+
+                </div>
+
+                <div class="cart-subtotal-row">
+
+                    <span>
+
+                        الإجمالي
+
+                    </span>
+
+                    <span id="cartSubtotal">
+
+                    </span>
+
+                </div>
+
+                <label>
+
+                    ملاحظات
+
+                </label>
+
+                <textarea
+                    id="orderNotes"
+                    rows="2">
+
+                </textarea>
+
+                <div class="modal-actions">
+
+                    <button
+                        class="modal-cancel"
+                        id="modalCancel">
+
+                        إلغاء
+
+                    </button>
+
+                    <button
+                        class="modal-confirm"
+                        id="modalConfirm">
+
+                        تأكيد الطلب
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+                class="modal-step"
+                hidden
+                id="modalSuccessStep">
+
+                <div class="success-icon">
+
+                    ✅
+
+                </div>
+
+                <h3>
+
+                    تم إرسال الطلب
+
+                </h3>
+
+                <p
+                    id="successSummary"
+                    class="modal-sub">
+
+                </p>
+
+                <div class="modal-actions">
+
+                    <button
+                        class="modal-confirm"
+                        id="sendWhatsappBtn">
+
+                        واتساب
+
+                    </button>
+
+                </div>
+
+                <button
+                    class="modal-done"
+                    id="modalDoneBtn">
+
+                    تمام
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
